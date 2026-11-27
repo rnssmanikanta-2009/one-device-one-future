@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate | One Device One Future</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #F7F8F1;
+            color: #214B35;
+        }
+
+        /* HEADER */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background-color: #F7F8F1;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            line-height: 1.3;
+            color: #24543B;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #496452;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a.active {
+            color: #39734D;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 70px 8%;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .tag {
+            color: #39734D;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 20px 0;
+            line-height: 1.15;
+            color: #214B35;
+        }
+
+        .hero p {
+            color: #647468;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-height: 260px;
+            background-color: #E5EDDF;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .hero-image .laptop {
+            font-size: 100px;
+        }
+
+        .hero-image p {
+            color: #45644D;
+            font-weight: bold;
+        }
+
+        /* DONATION SECTION */
+
+        .donation-section {
+            padding: 45px 8%;
+            text-align: center;
+        }
+
+        .donation-section h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #647468;
+            margin-bottom: 35px;
+        }
+
+        .donation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .donation-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: 0.3s;
+            cursor: pointer;
+            border: 1px solid #EDF0E9;
+        }
+
+        .donation-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+        }
+
+        .donation-card .icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .donation-card h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .donation-card p {
+            color: #657468;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .explore {
+            display: inline-block;
+            margin-top: 18px;
+            color: #39734D;
+            font-weight: bold;
+        }
+
+        .details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #DCE5D9;
+        }
+
+        .donation-card.open .details {
+            display: block;
+        }
+
+        /* HOW IT WORKS */
+
+        .how-section {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .how-section h2 {
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            padding: 20px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: #DDEBDD;
+            color: #285B3D;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 15px;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            font-size: 16px;
+        }
+
+        /* CALL TO ACTION */
+
+        .cta {
+            background-color: #DCEBDD;
+            margin: 30px 8%;
+            padding: 45px 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #52675A;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .cta button {
+            background-color: #285B3D;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cta button:hover {
+            background-color: #193D29;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #285B3D;
+            font-weight: bold;
+        }
+
+        footer p {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #788579;
+            font-weight: normal;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 12px;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 45px 7%;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-image {
+                width: 100%;
+            }
+
+            .donation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .cta h2 {
+                font-size: 23px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="logo">
+            ONE DEVICE<br>
+            ONE FUTURE
+        </div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <a href="donate.html" class="active">DONATE</a>
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tag">MAKE A DIFFERENCE</span>
+
+            <h1>Give Your Device a Second Life.</h1>
+
+            <p>
+                Your unused technology can help someone
+                access digital learning and new opportunities.
+            </p>
+
+        </div>
+
+        <div class="hero-image">
+            <div class="laptop">💻</div>
+            <p>Technology for a brighter future</p>
+        </div>
+
+    </section>
+
+
+    <!-- DONATION CATEGORIES -->
+
+    <section class="donation-section">
+
+        <h2>Choose What You'd Like to Donate</h2>
+
+        <p class="section-description">
+            Every contribution can create an opportunity.
+        </p>
+
+        <div class="donation-grid">
+
+            <!-- NEW DEVICES -->
+
+            <div class="donation-card" onclick="toggleCard(this)">
+
+                <div class="icon">💻</div>
+
+                <h3>New Devices</h3>
+
+                <p>
+                    Donate new laptops, desktops or tablets.
+                </p>
+
+                <span class="explore">Explore →</span>
+
+                <div class="details">
+                    <p>
+                        You can donate brand-new laptops,
+                        computers and tablets to support
+                        digital learning.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- USED DEVICES -->
+
+            <div class="donation-card" onclick="toggleCard(this)">
+
+                <div class="icon">🖥️</div>
+
+                <h3>Used Devices</h3>
+
+                <p>
+                    Give working devices a second life.
+                </p>
+
+                <span class="explore">Explore →</span>
+
+                <div class="details">
+                    <p>
+                        Donate working second-hand computers,
+                        laptops and tablets that can be reused.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- COMPUTER COMPONENTS -->
+
+            <div class="donation-card" onclick="toggleCard(this)">
+
+                <div class="icon">⚙️</div>
+
+                <h3>Computer Components</h3>
+
+                <p>
+                    Donate useful parts and accessories.
+                </p>
+
+                <span class="explore">Explore →</span>
+
+                <div class="details">
+                    <p>
+                        You can contribute keyboards, mice,
+                        RAM, monitors, storage devices and
+                        other useful computer parts.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- MONEY DONATIONS -->
+
+            <div class="donation-card" onclick="toggleCard(this)">
+
+                <div class="icon">💰</div>
+
+                <h3>Money Donations</h3>
+
+                <p>
+                    Support collection, repair and distribution.
+                </p>
+
+                <span class="explore">Explore →</span>
+
+                <div class="details">
+                    <p>
+                        Financial contributions can help
+                        with device repair, transportation
+                        and distribution.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-section">
+
+        <h2>How It Works</h2>
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">1</div>
+
+                <h3>Choose a category</h3>
+
+            </div>
+
+            <div class="step">
+
+                <div class="step-number">2</div>
+
+                <h3>Share donation details</h3>
+
+            </div>
+
+            <div class="step">
+
+                <div class="step-number">3</div>
+
+                <h3>Coordinate with our team</h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+
+        <h2>Be the Reason Someone Gets Connected.</h2>
+
+        <p>
+            Your contribution can help bring technology
+            and learning closer to someone.
+        </p>
+
+        <button onclick="startDonation()">
+            START A DONATION
+        </button>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        ONE DEVICE. ONE OPPORTUNITY. ONE FUTURE.
+
+        <p>© One Device One Future</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function toggleCard(card) {
+
+            card.classList.toggle("open");
+
+        }
+
+        function startDonation() {
+
+            alert(
+                "Thank you for your interest! Donation registration will be available soon."
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>

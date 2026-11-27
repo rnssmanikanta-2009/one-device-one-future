@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | One Device One Future</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8faf5;
+            color: #263d32;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            color: #24543b;
+            line-height: 1.3;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #34483b;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover,
+        nav .active {
+            color: #719b70;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 75px 20px 55px;
+        }
+
+        .tag {
+            color: #719b70;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin: 18px 0;
+            color: #24543b;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #68766c;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* CONTACT SECTION */
+        .contact-section {
+            max-width: 1100px;
+            margin: 20px auto 80px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.3fr 0.9fr;
+            gap: 30px;
+        }
+
+        .contact-form,
+        .contact-info {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        .contact-form h2,
+        .contact-info h2 {
+            color: #24543b;
+            margin-bottom: 12px;
+            font-size: 25px;
+        }
+
+        .description {
+            color: #78847b;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce5dc;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: #fbfcfa;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #719b70;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .submit-btn {
+            margin-top: 22px;
+            padding: 14px 25px;
+            background: #24543b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #719b70;
+        }
+
+        /* CONTACT INFORMATION */
+        .info-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin: 27px 0;
+        }
+
+        .info-icon {
+            width: 43px;
+            height: 43px;
+            background: #edf4eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .info-item h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+            color: #24543b;
+        }
+
+        .info-item p {
+            font-size: 14px;
+            color: #758078;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        /* SOCIAL LINKS */
+        .social {
+            margin-top: 35px;
+            border-top: 1px solid #e8eee7;
+            padding-top: 25px;
+        }
+
+        .social h3 {
+            color: #24543b;
+            margin-bottom: 15px;
+        }
+
+        .social a {
+            display: inline-block;
+            text-decoration: none;
+            color: #24543b;
+            background: #edf4eb;
+            padding: 10px 13px;
+            border-radius: 7px;
+            margin: 4px;
+            font-size: 13px;
+        }
+
+        .social a:hover {
+            background: #dcebd9;
+        }
+
+        /* CTA SECTION */
+        .cta {
+            background: #eaf2e7;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .cta h2 {
+            color: #24543b;
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #68766c;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1e4230;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+        }
+
+        footer h3 {
+            font-size: 17px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: #d5e1d7;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 750px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .contact-section {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form,
+            .contact-info {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            ONE DEVICE<br>
+            ONE FUTURE
+        </div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <a href="donate.html">DONATE</a>
+            <a href="school-registration.html">SCHOOLS</a>
+            <a href="contact.html" class="active">CONTACT</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <span class="tag">WE'D LOVE TO HEAR FROM YOU</span>
+
+        <h1>Let's Connect and Create Change.</h1>
+
+        <p>
+            Have a question, want to donate a device, or interested in
+            supporting our mission? We would love to hear from you.
+            Together, we can make technology accessible to everyone.
+        </p>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+
+        <!-- CONTACT FORM -->
+        <div class="contact-form">
+            <h2>Send Us a Message</h2>
+
+            <p class="description">
+                Fill in the details below and let us know how we can help you.
+            </p>
+
+            <form id="contactForm">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name"
+                       placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                       placeholder="Enter your email address" required>
+
+                <label for="subject">Subject</label>
+                <select id="subject" required>
+                    <option value="">Select a subject</option>
+                    <option>Device Donation</option>
+                    <option>School Registration</option>
+                    <option>Volunteering</option>
+                    <option>Partnership</option>
+                    <option>General Enquiry</option>
+                </select>
+
+                <label for="message">Your Message</label>
+                <textarea id="message"
+                          placeholder="Write your message here..."
+                          required></textarea>
+
+                <button type="submit" class="submit-btn">
+                    SEND MESSAGE →
+                </button>
+
+                <p id="formMessage" role="status"
+                   style="margin-top:15px;color:#24543b;"></p>
+
+            </form>
+        </div>
+
+        <!-- CONTACT INFORMATION -->
+        <div class="contact-info">
+
+            <h2>Get in Touch</h2>
+
+            <p class="description">
+                You can also contact us using the information below.
+            </p>
+
+            <div class="info-item">
+                <div class="info-icon">✉️</div>
+                <div>
+                    <h3>Email Address</h3>
+                    <p>arnavkaushik007@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📞</div>
+                <div>
+                    <h3>Phone Number</h3>
+                    <p>8251001503</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div>
+                    <h3>Location</h3>
+                    <p>lpu jhalandhar, India</p>
+                </div>
+            </div>
+
+            <!-- SOCIAL MEDIA -->
+            <div class="social">
+                <h3> FOR ANY QUERY </h3>
+                cantact = 8251001503 
+
+               
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <h2>Together, We Can Make a Difference.</h2>
+        <p>
+            Let's make technology accessible to everyone
+            and create a brighter digital future.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>ONE DEVICE. ONE OPPORTUNITY. ONE FUTURE.</h3>
+        <p>© 2026 One Device One Future. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const contactForm = document.getElementById("contactForm");
+
+        contactForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            document.getElementById("formMessage").textContent =
+                "Thank you for contacting us! This is a demo form.";
+
+            contactForm.reset();
+        });
+    </script>
+
+</body>
+</html>
